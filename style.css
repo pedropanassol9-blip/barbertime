@@ -1,0 +1,486 @@
+/* =================================
+   1. VARIÁVEIS GLOBAIS E RESET
+   ================================= */
+
+/* Define as cores principais do tema para fácil alteração */
+:root {
+    --cor-fundo: #121212; /* Preto suave para o fundo */
+    --cor-card: #1E1E1E; /* Cinza escuro para os cards */
+    --cor-destaque: #D4AF37; /* Dourado para detalhes, títulos e botões */
+    --cor-texto-principal: #E0E0E0; /* Branco suave para textos */
+    --cor-texto-secundario: #A0A0A0; /* Cinza claro para descrições */
+    --cor-borda: #2c2c2c; /* Borda sutil para os elementos */
+    --cor-sucesso: #4CAF50; /* Verde para mensagens de sucesso */
+    --cor-erro: #F44336; /* Vermelho para mensagens de erro */
+}
+
+/* Reset básico para remover estilos padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+}
+
+/* =================================
+   2. COMPONENTES REUTILIZÁVEIS
+   ================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+h1, h2, h3 {
+    color: var(--cor-destaque);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+a {
+    color: var(--cor-destaque);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+}
+
+/* Estilos de Botões */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-principal {
+    background-color: var(--cor-destaque);
+    color: #000;
+}
+
+.btn-principal:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--cor-destaque);
+    border: 1px solid var(--cor-destaque);
+}
+
+.btn-secundario:hover {
+    background-color: var(--cor-destaque);
+    color: #000;
+}
+
+/* Estilos de Formulários */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+}
+
+/* SELETORES CORRIGIDOS PARA INCLUIR O .add-form */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.add-form input[type="text"],
+.add-form input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    color: var(--cor-texto-principal);
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.add-form input:focus { /* Adicionado para manter o efeito de foco */
+    outline: none;
+    border-color: var(--cor-destaque);
+}
+
+/* =================================
+   3. CABEÇALHO E NAVEGAÇÃO
+   ================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cor-destaque);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--cor-texto-principal);
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--cor-destaque);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-auth span {
+    font-weight: 500;
+}
+
+/* =================================
+   4. PÁGINA INICIAL (index.php)
+   ================================= */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.servico-card {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.servico-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.servico-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.servico-card p {
+    color: var(--cor-texto-secundario);
+    flex-grow: 1; /* Faz o parágrafo ocupar o espaço disponível */
+    margin-bottom: 1.5rem;
+}
+
+.servico-preco {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-destaque);
+    margin-bottom: 1.5rem;
+}
+
+/* =================================
+   5. MODAL DE AGENDAMENTO E EDIÇÃO
+   ================================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--cor-card);
+    margin: 10% auto;
+    padding: 2.5rem;
+    border: 1px solid var(--cor-borda);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    position: relative;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.close-button {
+    color: var(--cor-texto-secundario);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: var(--cor-texto-principal);
+}
+
+#servico-selecionado {
+    background-color: var(--cor-fundo);
+    font-weight: bold;
+    color: var(--cor-destaque);
+}
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-horario {
+    padding: 10px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-principal);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-horario:hover {
+    border-color: var(--cor-destaque);
+}
+
+.btn-horario.selected {
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    font-weight: bold;
+}
+
+.btn-horario:disabled {
+    background-color: #333;
+    color: #666;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* =================================
+   6. PÁGINA DE LOGIN (login.php)
+   ================================= */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 3rem;
+    background-color: var(--cor-card);
+    border-radius: 12px;
+    border: 1px solid var(--cor-borda);
+}
+
+.auth-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.auth-box .btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+}
+
+.toggle-auth {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--cor-texto-secundario);
+}
+
+/* =================================
+   7. PAINEL ADMIN (admin.php) E MEUS AGENDAMENTOS
+   ================================= */
+.admin-section, .agendamentos-section {
+    background-color: var(--cor-card);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--cor-borda);
+}
+
+.admin-section h2, .agendamentos-section h2 {
+    text-align: left;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+th {
+    color: var(--cor-destaque);
+    font-weight: 500;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background-color: var(--cor-fundo);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border: 1px solid;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-concluir {
+    border-color: var(--cor-sucesso);
+    color: var(--cor-sucesso);
+}
+.btn-concluir:hover {
+    background-color: var(--cor-sucesso);
+    color: #fff;
+}
+
+.btn-cancelar {
+    background-color: var(--cor-erro); 
+    border-color: var(--cor-erro);    
+    color: #fff;                  
+}
+.btn-cancelar:hover {
+    background-color: #c62828; 
+    border-color: #c62828;
+    color: #fff;
+}
+
+.btn-editar {
+    border-color: var(--cor-destaque);
+    color: var(--cor-destaque);
+    background-color: transparent;
+    font-family: inherit;
+}
+.btn-editar:hover {
+    background-color: var(--cor-destaque);
+    color: #000;
+}
+
+.action-buttons form {
+    display: inline-block;
+}
+
+.add-form {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.add-form input {
+    flex-grow: 1;
+}
+
+.add-form button {
+    padding: 12px 20px;
+}
+
+.add-form .btn-principal {
+    background-color: var(--cor-sucesso);
+    color: #fff;
+    border: 1px solid var(--cor-sucesso);
+}
+
+.add-form .btn-principal:hover {
+    background-color: #3e8e41;
+    border-color: #3e8e41;
+}
